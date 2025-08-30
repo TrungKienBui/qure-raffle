@@ -1,6 +1,3 @@
-# Bỏ thư mục build / target
-target/
-
 # Bỏ file log
 *.log
 
