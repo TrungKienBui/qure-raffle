@@ -52,6 +52,6 @@ public class RaffleController {
 
     @GetMapping("/")
     public String getIndex() {
-        return "/index";
+        return "index";
     }
 }
