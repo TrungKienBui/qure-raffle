@@ -1,0 +1,20 @@
+# Bỏ thư mục build / target
+target/
+
+# Bỏ file log
+*.log
+
+# Bỏ file tạm
+*.tmp
+
+# Bỏ IDE config (Eclipse, IntelliJ)
+.idea/
+*.iml
+.vscode/
+
+# Bỏ node_modules (nếu có front-end)
+node_modules/
+
+# Bỏ file git
+.git
+.gitignore
