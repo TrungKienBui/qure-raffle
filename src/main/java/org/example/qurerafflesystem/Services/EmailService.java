@@ -85,7 +85,7 @@ public class EmailService {
                         "      <strong>440 Nguyễn Văn Cừ, P.Cái Khế, TP.Cần Thơ</strong><br>" +
                         "      <strong>Hotline: 0869 798 856</strong><br>" +
                         "      ThS. BSNT Nguyễn Thị Lệ Quyên<br>" +
-                        "      Khám và điều trị bệnh Da người lớn và trẻ em, STIs<br>" +
+                        "      Khám và điều trị bệnh Da người lớn và trẻ em, bệnh lây truyền qua đường tình dục<br>" +
                         "      Thẩm mỹ Nội khoa: Meso, Botox, Filler, Laser, đốt điện...<br>" +
                         "      Cung cấp sỉ và lẻ Dược mỹ phẩm" +
                         "    </div>" +
