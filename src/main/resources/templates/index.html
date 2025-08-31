@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -117,6 +117,17 @@
             position: relative;
         }
 
+        /* ------------------------------------WHEEL------------------------------------------ */
+        canvas { cursor: pointer; }
+        #wheel {
+            display: none;
+            width: 100%;      /* chiếm hết chiều ngang container */
+            max-width: 500px; /* không vượt quá 500px */
+            height: auto;     /* tự co theo tỉ lệ */
+            cursor: pointer;
+        }
+        /* ------------------------------------WHEEL------------------------------------------ */
+
         /* Responsive nhỏ hơn 500px */
         @media (max-width: 500px) {
             .popup {
@@ -133,7 +144,15 @@
     </style>
 </head>
 <body>
-<div class="form-container">
+
+<div th:if="${error != null}" class="overlay" style="display: flex">
+    <div class="popup">
+        <h2>Thông Báo</h2>
+        <p th:text="${error}"></p>
+    </div>
+</div>
+
+<div th:if="${error == null}" class="form-container">
     <h2>Thông Tin Liên Hệ</h2>
     <form id="infoForm">
         <label for="fullname">Họ và Tên</label>
@@ -154,6 +173,10 @@
         <h2>Thông Báo</h2>
         <p id="errorContent"></p>
     </div>
+</div>
+
+<div class="wheel-container">
+    <canvas id="wheel" width="500" height="500"></canvas>
 </div>
 
 <script>
@@ -202,8 +225,9 @@
                 return response.text();
             })
             .then(message => {
-                showPopup(message); // Thông báo thành công
+                showPopup(message);
                 document.getElementById('infoForm').reset(); // Reset form
+                document.querySelector('.form-container').style.display = 'none';
             })
             .catch(error => {
                 showPopup('Lỗi: ' + error.message); // Thông báo lỗi
@@ -213,6 +237,10 @@
     const overlay = document.getElementById('overlay');
     // Hiển thị popup
     function showPopup(noti){
+        if (noti === ""){
+            loadGifts();
+            return;
+        }
         document.getElementById('errorContent').innerText = noti;
         overlay.style.display = 'flex';
     }
@@ -230,6 +258,212 @@
             closePopup();
         }
     });
+
+//     ************************************************************
+    let isPlayed = false;
+    // console.log(isPlayed);
+    const canvas = document.getElementById('wheel');
+    const ctx = canvas.getContext('2d');
+    const centerX = canvas.width/2;
+    const centerY = canvas.height/2;
+    const radius = 200;
+
+    let slices = [];
+    // let slices = [
+    //     { text: "Giảm 10% giá liệu trình", color: "#f94144" },
+    //     { text: "Giảm 20% giá liệu trình", color: "#f3722c" },
+    //     { text: "Giảm 30% giá liệu trình", color: "#43aa8b" },
+    //     { text: "Giảm 10% giá sản phẩm", color: "#577590" },
+    //     { text: "Giảm 20% giá sản phẩm", color: "#f9c74f" },
+    //     { text: "Giảm 30% giá sản phẩm", color: "#90be6d" },
+    //     { text: "1 tube Fixderma Face21 Cream", color: "#f8961e" },
+    //     { text: "1 tube Mybestie Aknesv18 200ml", color: "#f94144" },
+    //     { text: "1 xà phòng Salis", color: "#43aa8b" },
+    //     { text: "1 Son dưỡng Fixderma Lip Balm", color: "#577590" },
+    //     { text: "1 liệu trình C1. Qure Balance", color: "#f9c74f" },
+    //     { text: "1 liệu trình C2. Qure GlowSkin", color: "#90be6d" },
+    //     { text: "1 liệu trình C3. Qure Clear", color: "#f3722c" },
+    //     { text: "1 liệu trình C4. Qure Deep Clear", color: "#f8961e" },
+    //     { text: "1 liệu trình C5. Qure Restore", color: "#f94144" },
+    //     { text: "1 liệu trình DPL", color: "#43aa8b" },
+    //     { text: "1 liệu trình Fractional CO2", color: "#577590" }
+    // ];
+    let angle = 0;
+    let spinning = false;
+    let targetIdx = 0;
+
+    // Offscreen canvas để vẽ bánh xe tĩnh
+    const offCanvas = document.createElement('canvas');
+    offCanvas.width = canvas.width;
+    offCanvas.height = canvas.height;
+    const offCtx = offCanvas.getContext('2d');
+
+    function drawWheelStatic() {
+        offCtx.clearRect(0,0,offCanvas.width, offCanvas.height);
+        const sliceAngle = 2*Math.PI / slices.length;
+
+        for(let i=0;i<slices.length;i++){
+            const start = i*sliceAngle;
+            const end = start + sliceAngle;
+
+            offCtx.beginPath();
+            offCtx.moveTo(centerX,centerY);
+            offCtx.arc(centerX,centerY,radius,start,end);
+            offCtx.closePath();
+            offCtx.fillStyle = slices[i].color || "#f94144";
+            offCtx.fill();
+
+            // Đường phân chia
+            offCtx.strokeStyle = "#fff";
+            offCtx.lineWidth=2;
+            offCtx.beginPath();
+            offCtx.moveTo(centerX,centerY);
+            offCtx.lineTo(centerX+radius*Math.cos(start), centerY+radius*Math.sin(start));
+            offCtx.stroke();
+
+            // Text
+            offCtx.save();
+            offCtx.translate(centerX,centerY);
+            offCtx.rotate(start + sliceAngle/2);
+            offCtx.textAlign = "right";
+            offCtx.fillStyle = "#fff";
+            offCtx.font="16px Arial";
+            offCtx.fillText(slices[i].text, radius-10, 5);
+            offCtx.restore();
+        }
+    }
+
+    // Vẽ canvas chính bằng offscreen canvas + xoay
+    function drawWheel() {
+        if(slices.length === 0) return;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(angle);
+        ctx.drawImage(offCanvas, -centerX, -centerY);
+        ctx.restore();
+
+        // Mũi tên cố định
+        ctx.fillStyle="#333";
+        ctx.beginPath();
+        const arrowLength=30, arrowWidth=20;
+        ctx.moveTo(centerX, centerY - radius);
+        ctx.lineTo(centerX - arrowWidth/2, centerY - radius - arrowLength);
+        ctx.lineTo(centerX + arrowWidth/2, centerY - radius - arrowLength);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    // Load gifts từ API
+    async function loadGifts() {
+        try {
+            const res = await fetch("/api/show-spin");
+            const data = await res.json();
+
+            if(data){
+                slices = data.map(g => ({
+                    text: g.content,
+                    color: getRandomColor(),
+                    id: g.giftId
+                }));
+
+                drawWheelStatic(); // chỉ vẽ tĩnh 1 lần
+                drawWheel();
+                canvas.style.display = 'block';
+            }
+        } catch(e){
+            console.error("Không tải được danh sách quà:", e);
+        }
+    }
+
+    async function getRandomGift() {
+        try {
+            const res = await fetch("/api/spin");
+            const data = await res.json();
+            if(data.gift){
+                // console.log("data.gift: ", data.gift);
+                // console.log("data.gifts: ", slices);
+                const targetGift = data.gift;
+                targetIdx = slices.findIndex(
+                    s => s.id === targetGift.giftId || s.text === targetGift.content
+                );
+            }
+
+            drawWheelStatic(); // chỉ vẽ tĩnh 1 lần
+            drawWheel();
+            isPlayed = true;
+            // console.log("target ID la "+targetIdx);
+        } catch(e){
+            console.error("Không tải được danh sách quà:", e);
+        }
+    }
+
+    let loadingSpin = false;
+
+    function startLoadingSpin() {
+        if (loadingSpin) return;
+        loadingSpin = true;
+
+        function animateLoading() {
+            if (!loadingSpin) return;
+            angle += 0.2; // quay đều
+            drawWheel();
+            requestAnimationFrame(animateLoading);
+        }
+        requestAnimationFrame(animateLoading);
+    }
+
+    // Quay bừa, dừng ở targetIdx
+    async function spinWheel() {
+        if(isPlayed) return;
+        // bắt đầu quay giả để chờ API
+        startLoadingSpin();
+        await getRandomGift();
+        // dừng quay giả
+        loadingSpin = false;
+        if(spinning || slices.length === 0) return;
+        spinning = true;
+
+        const sliceCount = slices.length;
+        const sliceAngle = 2*Math.PI / sliceCount;
+        // const targetIndex = parseInt(targetIdx);
+        // console.log('toi se quay vao id'+targetIndex + typeof targetIndex);
+
+        const rotations = Math.floor(Math.random()*10)+15;
+        const endAngle = rotations*2*Math.PI - (targetIdx*sliceAngle + sliceAngle/2 + Math.PI/2);
+
+        const startAngle = angle;
+        const duration = 3000;
+        const startTime = performance.now();
+
+        // console.log(startAngle, endAngle);
+
+        function animate(now){
+            const elapsed = now - startTime;
+            const t = Math.min(elapsed/duration,1);
+            angle = startAngle + (endAngle-startAngle)*t;
+            drawWheel();
+            if(t<1){
+                requestAnimationFrame(animate);
+            } else {
+                spinning=false;
+                showPopup("Bạn trúng: "+slices[targetIdx].text);
+            }
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    canvas.addEventListener('click', spinWheel);
+
+    function getRandomColor(){
+        const letters = '0123456789ABCDEF';
+        let color = '#';
+        for(let i=0;i<6;i++) {
+            color += letters[Math.floor(Math.random()*16)];
+        }
+        return color;
+    }
 </script>
 
 </body>

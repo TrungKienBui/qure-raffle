@@ -1,10 +1,12 @@
 package org.example.qurerafflesystem.Services;
 
+import org.example.qurerafflesystem.DTO.GiftDTO;
 import org.example.qurerafflesystem.Models.Gift;
 import org.example.qurerafflesystem.Repositories.GiftRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -12,6 +14,25 @@ import java.util.Random;
 public class GiftService {
     @Autowired
     private GiftRepository giftRepository;
+
+    public List<GiftDTO> getAll() {
+        List<Gift> l = giftRepository.findAll().stream().filter(g -> g.getRemaining() > 0).toList();
+        List<GiftDTO> dtos = new ArrayList<>();
+        for (Gift g : l) {
+            GiftDTO dto = new GiftDTO();
+            dto.setGiftId(g.getGiftId());
+            dto.setContent(g.getContent());
+            dto.setQuantity(g.getQuantity());
+            dto.setRemaining(g.getRemaining());
+            dtos.add(dto);
+        }
+        return dtos;
+    }
+
+    public Boolean isEmptyStore() {
+        List<Gift> l = giftRepository.findAll().stream().filter(g -> g.getRemaining() > 0).toList();
+        return l.isEmpty();
+    }
 
     public Gift getRandomGift(){
         // Lấy tất cả gift còn quantity > 0

@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface MemberRepository extends JpaRepository<Member, Long> {
     List<Member> findByEmailOrPhoneNumber(String email, String phoneNumber);
+
+    List<Member> getMemberByEmailOrPhoneNumber(String email, String phoneNumber);
 }
