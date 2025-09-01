@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh Sách Trúng Thưởng</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+<h2>Danh sách Member</h2>
+<table id="memberTable">
+    <thead>
+    <tr>
+        <th>Họ tên</th>
+        <th>Số điện thoại</th>
+        <th>Email</th>
+        <th>Quà</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="member : ${members}">
+        <td th:text="${member.fullName}"></td>
+        <td th:text="${member.phoneNumber}"></td>
+        <td th:text="${member.email}"></td>
+        <td th:text="${#strings.defaultString(member.gift?.content, 'Chưa có')}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

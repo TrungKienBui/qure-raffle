@@ -16,6 +16,10 @@ public class MemberService {
         return !memberRepository.findByEmailOrPhoneNumber(email, phoneNumber).isEmpty();
     }
 
+    public List<Member> getAllMembers() {
+        return memberRepository.findAll();
+    }
+
     public Member save(Member member) {
         return memberRepository.save(member);
     }

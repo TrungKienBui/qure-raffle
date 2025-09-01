@@ -3,7 +3,6 @@ package org.example.qurerafflesystem.Controllers;
 import jakarta.servlet.http.HttpSession;
 import org.example.qurerafflesystem.DTO.GiftDTO;
 import org.example.qurerafflesystem.DTO.SpinDTO;
-import org.example.qurerafflesystem.Models.Gift;
 import org.example.qurerafflesystem.Models.Member;
 import org.example.qurerafflesystem.Services.GiftService;
 import org.example.qurerafflesystem.Services.MemberService;
