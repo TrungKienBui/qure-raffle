@@ -1,5 +1,6 @@
 package org.example.qurerafflesystem.Services;
 
+import jakarta.transaction.Transactional;
 import org.example.qurerafflesystem.DTO.GiftDTO;
 import org.example.qurerafflesystem.Models.Gift;
 import org.example.qurerafflesystem.Repositories.GiftRepository;
@@ -34,35 +35,30 @@ public class GiftService {
         return l.isEmpty();
     }
 
-    public Gift getRandomGift(){
-        // Lấy tất cả gift còn quantity > 0
+    @Transactional
+    public Gift getRandomGift() {
+
         List<Gift> gifts = giftRepository.findAll().stream()
-                .filter(g -> g.getQuantity() > 0)
+                .filter(g -> g.getRemaining() != null && g.getRemaining() > 0)
                 .toList();
 
         if (gifts.isEmpty()) {
-            return null; // hết gift
+            return null;
         }
 
-        // Tính tổng quantity ban đầu
-        int totalQuantity = gifts.stream().mapToInt(Gift::getQuantity).sum();
-
-        // Sinh số ngẫu nhiên từ 1 đến totalQuantity
-        int r = new Random().nextInt(totalQuantity) + 1;
+        int totalRemaining = gifts.stream().mapToInt(Gift::getRemaining).sum();
+        int r = new Random().nextInt(totalRemaining) + 1;
 
         int cumulative = 0;
         for (Gift g : gifts) {
-            cumulative += g.getQuantity(); // dùng quantity để tính tỷ lệ
+            cumulative += g.getRemaining();
             if (r <= cumulative) {
-                // Giảm remaining nếu bạn muốn track
-                if (g.getRemaining() != null && g.getRemaining() > 0) {
-                    g.setRemaining(g.getRemaining() - 1);
-                    giftRepository.save(g); // lưu lại remaining
-                }
+                g.setRemaining(g.getRemaining() - 1);
+                giftRepository.save(g);
                 return g;
             }
         }
 
-        return null; // không nên xảy ra
+        return null;
     }
 }
