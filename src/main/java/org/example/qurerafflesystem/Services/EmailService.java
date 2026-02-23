@@ -55,7 +55,7 @@ public class EmailService {
                         "      <h2 style=\"color:#b85c38; margin:20px 0;\">🎁 " + gift.getContent() + "</h2>" +
 
                         "      <p style=\"font-size:16px; margin:5px 0;\">Số lượng: <strong>1</strong></p>" +
-                        "      <p style=\"font-size:16px; margin:5px 0;\">Thời hạn sử dụng: <strong>30/09/2025</strong></p>" +
+                        "      <p style=\"font-size:16px; margin:5px 0;\">Thời hạn sử dụng: <strong>25/03/2026</strong></p>" +
 
                         "      <hr style=\"margin:30px 0; border:0; border-top:1px solid #ddd;\">" +
 
