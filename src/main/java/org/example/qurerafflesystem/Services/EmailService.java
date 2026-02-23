@@ -38,7 +38,7 @@ public class EmailService {
                         "<body style=\"margin:0; padding:0; background-color:#f5f5f5; font-family: Arial, sans-serif;\">" +
 
                         "<div style='margin-bottom:20px;'>\n" +
-                        "        <img src='https://scontent.fsgn2-5.fna.fbcdn.net/v/t39.30808-6/535269369_695310463564290_4497179767318119092_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=cY6ZpMESAxwQ7kNvwF2Zt2T&_nc_oc=AdkiUj2NMR9Mw2ebAEQ5hjxSKM0kFMnRX8XKD-alXGkxZdlv9qdN1gD4RdDJUVbwb0E&_nc_zt=23&_nc_ht=scontent.fsgn2-5.fna&_nc_gid=whNgjuCN59p1aJ1naHS_zg&oh=00_AfW2imJnocWcUS2lIF_sdjA0yJpkAyDEm_aMyDAQhktm9A&oe=68BA63A8' alt='QURE Clinic Banner' style='max-width:100%; border-radius: 10px;'>\n" +
+                        "        <img src='https://scontent.fsgn2-5.fna.fbcdn.net/v/t39.30808-6/535269369_695310463564290_4497179767318119092_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=2a1932&_nc_ohc=tVFkIhHVEk0Q7kNvwGmpgbp&_nc_oc=AdkH4aaU6qWSj7xchQz992UV3gtMFmkVdUBSz11rFrH7mLNJt6RoFBbYE2m83hmzvw4&_nc_zt=23&_nc_ht=scontent.fsgn2-5.fna&_nc_gid=Qgmcdhc05WY1mEwXhZs9sA&oh=00_AfsNVfqJB48fNEyVD6pJHVWxDcEfcQkdowBfHGS2bCRWXw&oe=69A26BA8' alt='QURE Clinic Banner' style='max-width:100%; border-radius: 10px;'>\n" +
                         "    </div>"+
 
                         "  <div style=\"max-width:600px; margin:auto; background:#ffffff; border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.1);\">" +
